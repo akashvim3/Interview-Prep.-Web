@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Interview Prep App{% endblock %}
+
+{% block content %}
+<!-- Profile Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-gradient-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="profile-avatar me-4">
+                        <i class="fas fa-user-circle fa-5x"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h2 class="mb-1">{{ user.get_full_name|default:user.username }}</h2>
+                        <p class="mb-2 opacity-75">{{ user.email }}</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-calendar me-1"></i>Joined {{ user.date_joined|date:"M Y" }}
+                            </span>
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-user-check me-1"></i>Last Login: {{ user.last_login|date:"M d, Y" }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="d-none d-md-block">
+                        <i class="fas fa-id-card fa-4x opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Profile Sidebar -->
+    <div class="col-lg-4 mb-4">
+        <!-- Personal Info -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="profile-avatar-sm me-3">
+                        <i class="fas fa-user-circle fa-3x text-primary"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">{{ user.get_full_name|default:user.username }}</h6>
+                        <small class="text-muted">{{ user.username }}</small>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">Email</label>
+                    <p class="mb-0">{{ user.email }}</p>
+                </div>
+                
+                {% if user.profile.phone %}
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">Phone</label>
+                    <p class="mb-0"><i class="fas fa-phone text-primary me-2"></i>{{ user.profile.phone }}</p>
+                </div>
+                {% endif %}
+                
+                {% if user.profile.bio %}
+                <div class="mb-3">
+                    <label class="small text-muted mb-1">Bio</label>
+                    <p class="mb-0">{{ user.profile.bio }}</p>
+                </div>
+                {% endif %}
+                
+                <div class="d-grid gap-2">
+                    <a href="{% url 'edit_profile' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-edit me-2"></i>Edit Profile
+                    </a>
+                    <a href="{% url 'change_password' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-key me-2"></i>Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">Interviews Taken</span>
+                    <span class="fw-bold">{{ total_interviews }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">Completed</span>
+                    <span class="fw-bold text-success">{{ completed_interviews }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">Average Score</span>
+                    <span class="fw-bold text-info">{{ average_score|floatformat:1 }}%</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Best Score</span>
+                    <span class="fw-bold text-warning">{{ best_score|floatformat:1 }}%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="col-lg-8">
+        <!-- Performance Overview -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Performance Overview</h5>
+                <span class="badge bg-primary">Last 30 Days</span>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="stats-card h-100">
+                            <div class="stats-number text-primary">{{ total_interviews }}</div>
+                            <div class="stats-label">Total Interviews</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stats-card h-100">
+                            <div class="stats-number text-success">{{ completed_interviews }}</div>
+                            <div class="stats-label">Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stats-card h-100">
+                            <div class="stats-number text-info">{{ average_score|floatformat:1 }}%</div>
+                            <div class="stats-label">Average Score</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stats-card h-100">
+                            <div class="stats-number text-warning">{{ best_score|floatformat:1 }}%</div>
+                            <div class="stats-label">Best Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                <a href="{% url 'interview_list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_interviews %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Interview</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for interview in recent_interviews %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">{{ interview.title }}</div>
+                                    <small class="text-muted">{{ interview.get_difficulty_display }} • {{ interview.duration }} min</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ interview.get_category_display }}</span>
+                                </td>
+                                <td>
+                                    <small>{{ interview.created_at|date:"M d, Y" }}</small>
+                                </td>
+                                <td>
+                                    {% if interview.status == 'completed' %}
+                                        <span class="fw-bold text-{{ interview.score|floatformat:0|add:0|divisibleby:10|yesno:"success,warning,danger" }}">
+                                            {{ interview.score|floatformat:1 }}%
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">--</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if interview.status == 'completed' %}
+                                        <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Completed</span>
+                                    {% elif interview.status == 'in_progress' %}
+                                        <span class="badge bg-warning"><i class="fas fa-clock me-1"></i>In Progress</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary"><i class="fas fa-pause-circle me-1"></i>Not Started</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                    <h5 class="mb-2">No activity yet</h5>
+                    <p class="text-muted">Start your first interview to see your progress here.</p>
+                    <a href="{% url 'interview_list' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Start Interview
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ form.instance.pk|yesno:"Edit,Create" }} Interview - Interview Prep App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-gradient-primary text-white py-4 text-center">
+                <i class="fas fa-{{ form.instance.pk|yesno:" edit,plus-circle" }} fa-3x mb-3 opacity-75"></i>
+                <h2 class="mb-0">{{ form.instance.pk|yesno:"Edit,Create New" }} Interview</h2>
+                <p class="mb-0 opacity-75">Configure your interview details and questions</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Basic Info Section -->
+                    <h5 class="text-primary mb-4"><i class="fas fa-info-circle me-2"></i>Basic Information</h5>
+
+                    <div class="form-floating mb-3">
+                        {{ form.title }}
+                        <label for="{{ form.title.id_for_label }}">Interview Title</label>
+                        {% if form.title.errors %}
+                        <div class="text-danger small mt-1">{{ form.title.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        {{ form.description }}
+                        <label for="{{ form.description.id_for_label }}">Description</label>
+                        {% if form.description.errors %}
+                        <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Settings Section -->
+                    <h5 class="text-primary mb-4"><i class="fas fa-sliders-h me-2"></i>Settings</h5>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.category.id_for_label }}" class="form-label fw-medium">Category</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
+                                {{ form.category }}
+                            </div>
+                            {% if form.category.errors %}
+                            <div class="text-danger small mt-1">{{ form.category.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.difficulty.id_for_label }}"
+                                class="form-label fw-medium">Difficulty</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-signal"></i></span>
+                                {{ form.difficulty }}
+                            </div>
+                            {% if form.difficulty.errors %}
+                            <div class="text-danger small mt-1">{{ form.difficulty.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.duration.id_for_label }}" class="form-label fw-medium">Duration
+                                (minutes)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                {{ form.duration }}
+                            </div>
+                            {% if form.duration.errors %}
+                            <div class="text-danger small mt-1">{{ form.duration.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Questions Section -->
+                    <h5 class="text-primary mb-4"><i class="fas fa-question-circle me-2"></i>Questions</h5>
+
+                    <div class="mb-4">
+                        <label for="{{ form.questions.id_for_label }}" class="form-label fw-medium">Select
+                            Questions</label>
+                        <div class="card bg-light border-0">
+                            <div class="card-body p-2">
+                                {{ form.questions }}
+                            </div>
+                        </div>
+                        {% if form.questions.errors %}
+                        <div class="text-danger small mt-1">{{ form.questions.errors }}</div>
+                        {% endif %}
+                        <div class="form-text mt-2"><i class="fas fa-info-circle me-1"></i>Hold <strong>Ctrl</strong>
+                            (or <strong>Cmd</strong> on Mac) to select multiple questions.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-5">
+                        <a href="{% url 'interview_list' %}" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fas fa-save me-2"></i>Save Interview
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Automatically add bootstrap classes to Django form widgets
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            if (!input.classList.contains('form-control') && !input.classList.contains('form-check-input') && !input.classList.contains('form-select')) {
+                // If it's a select, use form-select
+                if (input.tagName === 'SELECT') {
+                    input.classList.add('form-select');
+                } else if (input.type === 'checkbox') {
+                    input.classList.add('form-check-input');
+                } else {
+                    input.classList.add('form-control');
+                }
+            }
+            // For floating labels to work, placeholder is needed (even if empty)
+            if (input.classList.contains('form-control')) {
+                input.setAttribute('placeholder', ' ');
+            }
+        });
+    });
+</script>
+{% endblock %}

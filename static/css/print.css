@@ -1,0 +1,287 @@
+/* Print Styles for Interview Prep App */
+
+@media print {
+    /* Hide non-essential elements */
+    nav, 
+    .navbar,
+    .btn,
+    .btn-group,
+    .action-buttons,
+    .no-print,
+    .toast-container,
+    .interview-timer,
+    footer {
+        display: none !important;
+    }
+
+    /* Reset body styles for print */
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 12pt;
+        line-height: 1.4;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Container adjustments */
+    .container,
+    .container-fluid {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Card styles for print */
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        margin-bottom: 1rem;
+        page-break-inside: avoid;
+    }
+
+    .card-header {
+        background: #f0f0f0 !important;
+        border-bottom: 1px solid #000 !important;
+        font-weight: bold;
+        padding: 0.5rem !important;
+    }
+
+    .card-body {
+        padding: 0.75rem !important;
+    }
+
+    /* Typography adjustments */
+    h1, h2, h3, h4, h5, h6 {
+        color: #000 !important;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+        page-break-after: avoid;
+    }
+
+    h1 {
+        font-size: 24pt;
+    }
+
+    h2 {
+        font-size: 20pt;
+    }
+
+    h3 {
+        font-size: 18pt;
+    }
+
+    h4 {
+        font-size: 16pt;
+    }
+
+    h5 {
+        font-size: 14pt;
+    }
+
+    h6 {
+        font-size: 12pt;
+    }
+
+    p {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Table styles for print */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-bottom: 1rem;
+        page-break-inside: avoid;
+    }
+
+    th, td {
+        border: 1px solid #000 !important;
+        padding: 0.25rem !important;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background: #f0f0f0 !important;
+        font-weight: bold;
+    }
+
+    /* List styles */
+    ul, ol {
+        margin-bottom: 1rem;
+        padding-left: 1.5rem;
+    }
+
+    li {
+        margin-bottom: 0.25rem;
+    }
+
+    /* Form elements */
+    .form-control,
+    input,
+    textarea,
+    select {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        padding: 0.25rem !important;
+        margin-bottom: 0.5rem;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    /* Progress bars */
+    .progress {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        height: 20px !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+        background: #000 !important;
+        height: 100% !important;
+    }
+
+    /* Badges */
+    .badge {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0.1rem 0.25rem !important;
+        font-size: 10pt !important;
+    }
+
+    /* Alert boxes */
+    .alert {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0.5rem !important;
+        margin-bottom: 1rem;
+    }
+
+    /* Results specific styles */
+    .results-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .results-score {
+        font-size: 36pt !important;
+        font-weight: bold !important;
+        text-align: center !important;
+        margin: 1rem 0 !important;
+        color: #000 !important;
+        background: none !important;
+        -webkit-text-fill-color: #000 !important;
+    }
+
+    .score-breakdown {
+        display: block !important;
+        margin: 1rem 0 !important;
+    }
+
+    .breakdown-card {
+        display: inline-block !important;
+        width: 30% !important;
+        margin: 0.5rem !important;
+        border: 1px solid #000 !important;
+        padding: 0.5rem !important;
+        text-align: center !important;
+        page-break-inside: avoid;
+    }
+
+    .breakdown-number {
+        font-size: 16pt !important;
+        font-weight: bold !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .breakdown-label {
+        font-size: 10pt !important;
+        color: #000 !important;
+    }
+
+    /* Question review */
+    .review-item {
+        border: 1px solid #000 !important;
+        margin-bottom: 1rem !important;
+        padding: 0.5rem !important;
+        page-break-inside: avoid;
+    }
+
+    .review-question {
+        font-weight: bold !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .review-answer {
+        margin-bottom: 0.25rem !important;
+        padding: 0.25rem !important;
+        border-left: 2px solid #000 !important;
+        background: #f9f9f9 !important;
+    }
+
+    .review-status {
+        display: inline-block !important;
+        padding: 0.1rem 0.25rem !important;
+        border: 1px solid #000 !important;
+        font-size: 9pt !important;
+    }
+
+    /* Hide interactive elements */
+    .question-navigation,
+    .question-dots,
+    .option-card:hover,
+    .nav-button {
+        display: none !important;
+    }
+
+    /* Ensure content flows properly */
+    .question-card {
+        border: 1px solid #000 !important;
+        padding: 1rem !important;
+        margin: 1rem 0 !important;
+        page-break-inside: avoid;
+    }
+
+    .question-text {
+        font-size: 14pt !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .option-text {
+        font-size: 12pt !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Add page breaks for sections */
+    .results-header,
+    .review-header {
+        page-break-after: avoid;
+    }
+
+    /* Footer for print */
+    @page {
+        margin: 1cm;
+        size: A4;
+        @bottom-right {
+            content: "Page " counter(page) " of " counter(pages);
+            font-size: 10pt;
+        }
+    }
+
+    /* Page numbers */
+    .page-number:before {
+        content: "Page " counter(page);
+        position: fixed;
+        bottom: 1cm;
+        right: 1cm;
+        font-size: 10pt;
+    }
+}

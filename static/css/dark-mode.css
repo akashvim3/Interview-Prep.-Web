@@ -1,0 +1,375 @@
+/* Dark Mode Styles for Interview Prep App */
+
+:root {
+    --dark-bg: #121212;
+    --dark-surface: #1e1e1e;
+    --dark-card: #2d2d2d;
+    --dark-text: #e0e0e0;
+    --dark-text-secondary: #a0a0a0;
+    --dark-border: #444444;
+    --dark-primary: #bb86fc;
+    --dark-primary-variant: #3700b3;
+    --dark-secondary: #03dac6;
+    --dark-success: #4caf50;
+    --dark-danger: #cf6679;
+    --dark-warning: #ffb300;
+    --dark-info: #29b6f6;
+    --dark-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode {
+    background-color: var(--dark-bg) !important;
+    color: var(--dark-text) !important;
+}
+
+/* Dark Mode Components */
+.dark-mode .card {
+    background-color: var(--dark-card) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+    box-shadow: var(--dark-shadow) !important;
+}
+
+.dark-mode .card-header {
+    background-color: var(--dark-surface) !important;
+    border-bottom-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .card-body {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .card-title {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .card-text {
+    color: var(--dark-text-secondary) !important;
+}
+
+/* Dark Mode Navbar */
+.dark-mode .navbar {
+    background: linear-gradient(135deg, #1e1e1e 0%, #121212 100%) !important;
+    border-bottom: 1px solid var(--dark-border) !important;
+}
+
+.dark-mode .navbar-brand {
+    color: var(--dark-primary) !important;
+}
+
+.dark-mode .navbar-nav .nav-link {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .navbar-nav .nav-link:hover,
+.dark-mode .navbar-nav .nav-link:focus {
+    color: var(--dark-primary) !important;
+    background-color: rgba(187, 134, 252, 0.1) !important;
+}
+
+.dark-mode .dropdown-menu {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    box-shadow: var(--dark-shadow) !important;
+}
+
+.dark-mode .dropdown-item {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .dropdown-item:hover {
+    background-color: var(--dark-primary-variant) !important;
+    color: var(--dark-text) !important;
+}
+
+/* Dark Mode Buttons */
+.dark-mode .btn-primary {
+    background: linear-gradient(135deg, var(--dark-primary) 0%, #9c27b0 100%) !important;
+    border-color: var(--dark-primary) !important;
+    color: #000 !important;
+}
+
+.dark-mode .btn-primary:hover {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%) !important;
+    border-color: #7b1fa2 !important;
+}
+
+.dark-mode .btn-outline-primary {
+    border-color: var(--dark-primary) !important;
+    color: var(--dark-primary) !important;
+}
+
+.dark-mode .btn-outline-primary:hover {
+    background: var(--dark-primary) !important;
+    color: #000 !important;
+}
+
+.dark-mode .btn-success {
+    background: linear-gradient(135deg, var(--dark-success) 0%, #388e3c 100%) !important;
+    border-color: var(--dark-success) !important;
+}
+
+.dark-mode .btn-danger {
+    background: linear-gradient(135deg, var(--dark-danger) 0%, #b00020 100%) !important;
+    border-color: var(--dark-danger) !important;
+}
+
+.dark-mode .btn-warning {
+    background: linear-gradient(135deg, var(--dark-warning) 0%, #ff8f00 100%) !important;
+    border-color: var(--dark-warning) !important;
+    color: #000 !important;
+}
+
+/* Dark Mode Forms */
+.dark-mode .form-control {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .form-control:focus {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-primary) !important;
+    color: var(--dark-text) !important;
+    box-shadow: 0 0 0 0.2rem rgba(187, 134, 252, 0.25) !important;
+}
+
+.dark-mode .form-label {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .form-text {
+    color: var(--dark-text-secondary) !important;
+}
+
+/* Dark Mode Tables */
+.dark-mode .table {
+    color: var(--dark-text) !important;
+    background-color: var(--dark-card) !important;
+}
+
+.dark-mode .table thead th {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .table td,
+.dark-mode .table th {
+    border-color: var(--dark-border) !important;
+}
+
+.dark-mode .table-hover tbody tr:hover {
+    background-color: rgba(187, 134, 252, 0.05) !important;
+}
+
+/* Dark Mode Alerts */
+.dark-mode .alert {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .alert-primary {
+    border-color: var(--dark-primary) !important;
+    background-color: rgba(187, 134, 252, 0.1) !important;
+}
+
+.dark-mode .alert-success {
+    border-color: var(--dark-success) !important;
+    background-color: rgba(76, 175, 80, 0.1) !important;
+}
+
+.dark-mode .alert-danger {
+    border-color: var(--dark-danger) !important;
+    background-color: rgba(207, 102, 121, 0.1) !important;
+}
+
+.dark-mode .alert-warning {
+    border-color: var(--dark-warning) !important;
+    background-color: rgba(255, 179, 0, 0.1) !important;
+    color: var(--dark-text) !important;
+}
+
+/* Dark Mode Badges */
+.dark-mode .badge {
+    color: #000 !important;
+}
+
+.dark-mode .badge.bg-primary {
+    background-color: var(--dark-primary) !important;
+}
+
+.dark-mode .badge.bg-success {
+    background-color: var(--dark-success) !important;
+}
+
+.dark-mode .badge.bg-danger {
+    background-color: var(--dark-danger) !important;
+}
+
+.dark-mode .badge.bg-warning {
+    background-color: var(--dark-warning) !important;
+    color: #000 !important;
+}
+
+/* Dark Mode Modals */
+.dark-mode .modal-content {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .modal-header {
+    border-bottom-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .modal-body {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .modal-footer {
+    border-top-color: var(--dark-border) !important;
+}
+
+/* Dark Mode Progress Bars */
+.dark-mode .progress {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+}
+
+/* Dark Mode Interview Specific */
+.dark-mode .question-card {
+    background-color: var(--dark-card) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+    box-shadow: var(--dark-shadow) !important;
+}
+
+.dark-mode .option-card {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .option-card:hover {
+    border-color: var(--dark-primary) !important;
+    background-color: rgba(187, 134, 252, 0.1) !important;
+}
+
+.dark-mode .option-card.selected {
+    border-color: var(--dark-primary) !important;
+    background-color: rgba(187, 134, 252, 0.2) !important;
+}
+
+.dark-mode .text-answer {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .text-answer:focus {
+    background-color: var(--dark-surface) !important;
+    border-color: var(--dark-primary) !important;
+    color: var(--dark-text) !important;
+    box-shadow: 0 0 0 0.2rem rgba(187, 134, 252, 0.25) !important;
+}
+
+/* Dark Mode Footer */
+.dark-mode footer {
+    background: linear-gradient(135deg, #1e1e1e 0%, #121212 100%) !important;
+    border-top: 1px solid var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+/* Dark Mode Utility Classes */
+.dark-mode .bg-light {
+    background-color: var(--dark-surface) !important;
+}
+
+.dark-mode .text-muted {
+    color: var(--dark-text-secondary) !important;
+}
+
+.dark-mode .border {
+    border-color: var(--dark-border) !important;
+}
+
+/* Dark Mode Scrollbar */
+.dark-mode ::-webkit-scrollbar {
+    width: 12px;
+}
+
+.dark-mode ::-webkit-scrollbar-track {
+    background: var(--dark-surface);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+    border-radius: 6px;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-text-secondary);
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle {
+    /* Position is handled in main.css */
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--dark-shadow);
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    background: var(--dark-primary-variant);
+}
+
+.dark-mode-toggle i {
+    font-size: 1.5rem;
+    color: var(--dark-text);
+}
+
+/* Dark Mode Animations */
+@keyframes darkModeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dark-mode .fade-in {
+    animation: darkModeFadeIn 0.5s ease-in;
+}
+
+/* Dark Mode Print Styles */
+@media print and (prefers-color-scheme: dark) {
+    body.dark-mode {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .dark-mode .card,
+    .dark-mode .table,
+    .dark-mode .form-control {
+        background: #fff !important;
+        color: #000 !important;
+        border-color: #000 !important;
+    }
+}

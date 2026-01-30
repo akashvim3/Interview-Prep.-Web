@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Interview Prep App{% endblock %}
+
+{% block content %}
+<!-- Welcome Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-gradient-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="mb-1">Welcome back, {{ user.get_full_name|default:user.username }}!</h2>
+                        <p class="mb-0 opacity-75">Ready to continue your interview preparation journey?</p>
+                    </div>
+                    <div class="d-none d-md-block">
+                        <i class="fas fa-chart-line fa-3x opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Overview -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-4">
+        <div class="stats-card text-center h-100">
+            <div class="stats-number text-primary">{{ total_interviews }}</div>
+            <div class="stats-label">Total Interviews</div>
+            <div class="progress mt-2" style="height: 5px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: {{ total_interviews|default:0 }}%"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card text-center h-100">
+            <div class="stats-number text-success">{{ completed_interviews }}</div>
+            <div class="stats-label">Completed</div>
+            <div class="progress mt-2" style="height: 5px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ completed_interviews|default:0 }}%"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card text-center h-100">
+            <div class="stats-number text-warning">{{ in_progress_interviews }}</div>
+            <div class="stats-label">In Progress</div>
+            <div class="progress mt-2" style="height: 5px;">
+                <div class="progress-bar bg-warning" role="progressbar" style="width: {{ in_progress_interviews|default:0 }}%"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card text-center h-100">
+            <div class="stats-number text-info">{{ average_score|floatformat:1 }}%</div>
+            <div class="stats-label">Average Score</div>
+            <div class="progress mt-2" style="height: 5px;">
+                <div class="progress-bar bg-info" role="progressbar" style="width: {{ average_score|default:0 }}%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Interviews -->
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Interviews</h5>
+                <a href="{% url 'create_interview' %}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus me-1"></i>New Interview
+                </a>
+            </div>
+            <div class="card-body">
+                {% if recent_interviews %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Score</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for interview in recent_interviews %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">{{ interview.title }}</div>
+                                        <small class="text-muted">{{ interview.created_at|date:"M d, Y" }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ interview.get_category_display }}</span>
+                                    </td>
+                                    <td>
+                                        {% if interview.status == 'completed' %}
+                                            <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Completed</span>
+                                        {% elif interview.status == 'in_progress' %}
+                                            <span class="badge bg-warning"><i class="fas fa-clock me-1"></i>In Progress</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary"><i class="fas fa-pause-circle me-1"></i>Not Started</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if interview.status == 'completed' %}
+                                            <span class="fw-bold text-{{ interview.score|floatformat:0|add:0|divisibleby:10|yesno:"success,warning,danger" }}">
+                                                {{ interview.score|floatformat:1 }}%
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted">--</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="{% url 'interview_detail' interview.pk %}" class="btn btn-outline-primary" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            {% if interview.status != 'completed' %}
+                                                <a href="{% url 'start_interview' interview.pk %}" class="btn btn-primary" title="Start Interview">
+                                                    <i class="fas fa-play"></i>
+                                                </a>
+                                            {% else %}
+                                                <a href="{% url 'interview_result' interview.pk %}" class="btn btn-success" title="View Results">
+                                                    <i class="fas fa-chart-bar"></i>
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                        <h5 class="mb-2">No interviews yet</h5>
+                        <p class="text-muted mb-3">Create your first interview to get started with your preparation.</p>
+                        <a href="{% url 'create_interview' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Create Interview
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Stats & Performance -->
+    <div class="col-lg-4">
+        <!-- Quick Stats -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-question-circle text-primary me-2"></i>Questions Answered</span>
+                        <span class="badge bg-primary rounded-pill">{{ total_questions_answered }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-clock text-success me-2"></i>Time Practiced</span>
+                        <span class="badge bg-success rounded-pill">{{ total_time_spent|floatformat:1 }} min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-trophy text-warning me-2"></i>Best Score</span>
+                        <span class="badge bg-warning rounded-pill">{{ best_score|floatformat:1 }}%</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Performance Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Performance Overview</h5>
+            </div>
+            <div class="card-body text-center">
+                <canvas id="performanceChart" width="200" height="200"></canvas>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-center gap-3">
+                        <div class="text-center">
+                            <div class="fw-bold text-success">{{ completed_interviews }}</div>
+                            <small class="text-muted">Completed</small>
+                        </div>
+                        <div class="text-center">
+                            <div class="fw-bold text-warning">{{ in_progress_interviews }}</div>
+                            <small class="text-muted">In Progress</small>
+                        </div>
+                        <div class="text-center">
+                            <div class="fw-bold text-secondary">{{ total_interviews|add:"-completed_interviews"|add:"-in_progress_interviews" }}</div>
+                            <small class="text-muted">Pending</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="fas fa-rocket me-2"></i>Quick Actions</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'create_interview' %}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle me-1"></i>Create Interview
+                    </a>
+                    <a href="{% url 'interview_list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-list me-1"></i>View All Interviews
+                    </a>
+                    <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-user me-1"></i>Profile Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        // Data from Django context
+        const completed = {{ completed_interviews|default:0 }};
+        const inProgress = {{ in_progress_interviews|default:0 }};
+        const total = {{ total_interviews|default:0 }};
+        const pending = Math.max(0, total - completed - inProgress);
+
+        // If no data, show empty chart or dummy
+        const dataValues = (completed + inProgress + pending) === 0 ? [0, 0, 1] : [completed, inProgress, pending];
+        const bgColors = (completed + inProgress + pending) === 0 ? 
+            ['#f8f9fa', '#f8f9fa', '#e9ecef'] : 
+            ['#198754', '#ffc107', '#6c757d'];
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'In Progress', 'Pending'],
+                datasets: [{
+                    data: dataValues,
+                    backgroundColor: bgColors,
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        display: false // We use our own custom legend below
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

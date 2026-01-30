@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error - Interview Prep App{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-page">
+                <div class="error-code display-1 text-danger fw-bold mb-4">500</div>
+                <h1 class="error-title display-4 mb-3">Server Error</h1>
+                <p class="error-message lead mb-4">
+                    Something went wrong on our end. We're working to fix the issue.
+                </p>
+                <div class="error-actions">
+                    <a href="{% url 'home' %}" class="btn btn-primary btn-lg me-2">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <a href="javascript:location.reload()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-redo me-2"></i>Try Again
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-page {
+    padding: 3rem 0;
+}
+
+.error-code {
+    font-size: 8rem !important;
+    font-weight: 800;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.error-title {
+    color: #343a40;
+    font-weight: 700;
+}
+
+.error-message {
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.error-actions {
+    margin-top: 2rem;
+}
+
+.error-actions .btn {
+    margin: 0.5rem;
+}
+</style>
+{% endblock %}

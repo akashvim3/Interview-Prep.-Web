@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ interview.title }} - Interview Prep App{% endblock %}
+
+{% block content %}
+<!-- Interview Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-gradient-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h1 class="mb-2">{{ interview.title }}</h1>
+                        <p class="mb-3 opacity-75">{{ interview.description }}</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-layer-group me-1"></i>{{ interview.get_category_display }}
+                            </span>
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-signal me-1"></i>{{ interview.get_difficulty_display }}
+                            </span>
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-clock me-1"></i>{{ interview.duration }} minutes
+                            </span>
+                            <span class="badge bg-light text-primary">
+                                <i class="fas fa-question-circle me-1"></i>{{ interview.questions.count }} questions
+                            </span>
+                        </div>
+                    </div>
+                    <div class="d-none d-md-block">
+                        <i class="fas fa-file-alt fa-4x opacity-25"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Main Content -->
+    <div class="col-lg-8 mb-4">
+        <!-- Status Card -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Interview Status</h5>
+                <div class="d-flex gap-2">
+                    {% if interview.status == 'completed' %}
+                        <span class="badge bg-success fs-6">
+                            <i class="fas fa-check-circle me-1"></i>Completed
+                        </span>
+                    {% elif interview.status == 'in_progress' %}
+                        <span class="badge bg-warning fs-6">
+                            <i class="fas fa-clock me-1"></i>In Progress
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary fs-6">
+                            <i class="fas fa-pause-circle me-1"></i>Not Started
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                {% if interview.status == 'completed' %}
+                <div class="text-center mb-4">
+                    <div class="display-4 text-success fw-bold mb-2">{{ interview.score|floatformat:1 }}%</div>
+                    <p class="text-muted">Your final score</p>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ interview.score }}%"></div>
+                    </div>
+                    <a href="{% url 'interview_result' interview.pk %}" class="btn btn-success btn-lg">
+                        <i class="fas fa-chart-bar me-2"></i>View Detailed Results
+                    </a>
+                </div>
+                {% elif interview.status == 'in_progress' %}
+                <div class="text-center mb-4">
+                    <div class="display-6 text-warning mb-3">
+                        <i class="fas fa-hourglass-half me-2"></i>Interview in Progress
+                    </div>
+                    <p class="text-muted">You have started this interview but haven't completed it yet.</p>
+                    <a href="{% url 'start_interview' interview.pk %}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-play me-2"></i>Continue Interview
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center mb-4">
+                    <div class="display-6 text-muted mb-3">
+                        <i class="fas fa-pause-circle me-2"></i>Ready to Start
+                    </div>
+                    <p class="text-muted">This interview is ready for you to begin. You'll have {{ interview.duration }} minutes to complete it.</p>
+                    <a href="{% url 'start_interview' interview.pk %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play me-2"></i>Start Interview
+                    </a>
+                </div>
+                {% endif %}
+                
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'interview_list' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Interviews
+                    </a>
+                    {% if interview.status == 'completed' %}
+                    <a href="{% url 'start_interview' interview.pk %}" class="btn btn-outline-primary">
+                        <i class="fas fa-redo me-2"></i>Retake Interview
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Questions Overview -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Questions Overview</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for question in interview.questions.all %}
+                    <div class="list-group-item px-0 py-3 border-0">
+                        <div class="d-flex align-items-start">
+                            <div class="me-3">
+                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                    <span class="text-white fw-bold">{{ forloop.counter }}</span>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ question.question_text|truncatewords:12 }}</h6>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge bg-secondary">{{ question.get_difficulty_display }}</span>
+                                    <span class="badge bg-light text-dark">
+                                        {% if question.question_type == 'mcq' %}
+                                            <i class="fas fa-list-ol me-1"></i>Multiple Choice
+                                        {% else %}
+                                            <i class="fas fa-keyboard me-1"></i>Text Answer
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-question-circle fa-3x text-muted mb-3"></i>
+                        <p class="text-muted mb-0">No questions found for this interview</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <!-- Performance Metrics -->
+        {% if interview.status == 'completed' %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Performance</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <div class="display-6 text-success mb-1">{{ interview.score|floatformat:1 }}%</div>
+                    <p class="text-muted mb-0">Final Score</p>
+                </div>
+                <div class="d-flex justify-content-center gap-3">
+                    <div class="text-center">
+                        <div class="fw-bold text-success">
+                            {{ interview.answers.filter(correct=True).count }}
+                        </div>
+                        <small class="text-muted">Correct</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold text-danger">
+                            {{ interview.answers.filter(correct=False).count }}
+                        </div>
+                        <small class="text-muted">Incorrect</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold text-info">
+                            {{ interview.questions.count }}
+                        </div>
+                        <small class="text-muted">Total</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Additional Info -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Additional Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Created</span>
+                    <strong>{{ interview.created_at|date:"M d, Y" }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Updated</span>
+                    <strong>{{ interview.updated_at|date:"M d, Y" }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Estimated Time</span>
+                    <strong>{{ interview.duration }} minutes</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Total Questions</span>
+                    <strong>{{ interview.questions.count }}</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        {% if user == interview.user %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'edit_interview' interview.pk %}" class="btn btn-outline-primary">
+                        <i class="fas fa-edit me-2"></i>Edit Interview
+                    </a>
+                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        <i class="fas fa-trash me-2"></i>Delete Interview
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Delete Interview</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Are you sure you want to delete the interview "<strong>{{ interview.title }}</strong>"? This action cannot be undone.
+                </p>
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    All related data, including results and progress, will be permanently deleted.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" action="{% url 'delete_interview' interview.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
